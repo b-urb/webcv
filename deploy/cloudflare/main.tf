@@ -10,7 +10,7 @@ terraform {
 
   # Same bucket and locking the homelab repo's dns/ root uses, different key.
   backend "s3" {
-    bucket       = "homelab-tfstate-536358936216"
+    bucket       = "platform-tfstate-536358936216"
     key          = "webcv/cloudflare/terraform.tfstate"
     region       = "eu-central-1"
     use_lockfile = true
