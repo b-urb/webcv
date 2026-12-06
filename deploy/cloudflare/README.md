@@ -31,7 +31,7 @@ controllers to fight over one resource, so check here before adding anything.
 
 | Thing | Owned by | Why |
 |---|---|---|
-| Zone, DNS records | `homelab` repo, `dns/` root (`just dns plan`) | One zone serves more than this site; records are not per-site |
+| Zone, DNS records | `dns` repo, `dns/` root (`just dns plan`) | One zone serves more than this site; records are not per-site |
 | Workers custom domains | **this root** | Durable, per-site, and outlive any single deploy |
 | Worker code and assets | `wrangler deploy` from CI (`.github/workflows/deploy-cloudflare.yml`) | A build artifact. In state it would diff on every asset change |
 | Worker secrets | `wrangler secret put` | `cloudflare_workers_secret` writes the plaintext value into state, and this state lives in S3 |
@@ -46,7 +46,7 @@ tofu init
 tofu plan
 ```
 
-The S3 backend uses the same bucket as the homelab `dns/` root, so it needs
+The S3 backend uses the same bucket as the `dns` repo's `dns/` root, so it needs
 valid AWS credentials (`aws login`) as well as the Cloudflare token.
 
 ## Custom domains are declared but switched off

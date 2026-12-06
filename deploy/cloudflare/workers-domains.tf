@@ -8,7 +8,7 @@
 # somebody can read, not a dashboard click nobody can reproduce.
 #
 # zone_id is deliberately omitted (optional + computed): the provider resolves
-# it from the hostname. burbn.de's zone already lives in the homelab repo's
+# it from the hostname. burbn.de's zone already lives in the `dns` repo's
 # dns/ root, which stays the owner of the zone and its records.
 
 resource "cloudflare_workers_custom_domain" "apex" {

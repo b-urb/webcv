@@ -1,7 +1,7 @@
 // Directus image handling for the static export.
 //
 // The site is built to plain files and served from Cloudflare with no
-// runtime dependency on the homelab, so images cannot be fetched from
+// runtime dependency on the cluster, so images cannot be fetched from
 // cms.burbn.de when a visitor loads the page — that is the whole point of
 // the static build. scripts/download-directus-assets.mjs pulls every
 // referenced asset at build time into public/_assets, and the loader below

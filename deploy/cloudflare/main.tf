@@ -8,7 +8,7 @@ terraform {
 
   required_version = ">= 1.5"
 
-  # Same bucket and locking the homelab repo's dns/ root uses, different key.
+  # Same bucket and locking the dns repo's dns/ root uses, different key.
   backend "s3" {
     bucket       = "platform-tfstate-536358936216"
     key          = "webcv/cloudflare/terraform.tfstate"
