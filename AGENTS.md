@@ -5,7 +5,7 @@ This repository holds the burbn.de personal site.
 ## Documentation
 
 Documentation for this system lives in **Outline**, at
-<https://docs.homelab.internal>. It is the documentation tool for this homelab
+<https://docs.homelab.internal>. It is the documentation tool for this cluster
 — not a README, not a comment in a manifest, not a task record.
 
 **Any change to how something behaves must be documented there as part of the
