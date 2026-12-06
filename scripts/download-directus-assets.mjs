@@ -5,7 +5,7 @@
  * will ask for, into public/_assets.
  *
  * The static export has to survive Directus being unreachable — a visitor
- * loading burbn.de while the homelab is down must still see the page and its
+ * loading burbn.de while the cluster is down must still see the page and its
  * images. Anything still pointing at cms.burbn.de at view time defeats that,
  * so the build pulls the assets in and lib/imageLoader.ts serves the copies.
  *
