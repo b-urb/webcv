@@ -10,7 +10,7 @@ variable "worker_name" {
 }
 
 variable "attach_custom_domains" {
-  description = "Whether to attach the production custom domains to the Worker. True since the R11 cutover (Infrastructure #944), and the state holds both domains: setting it to false detaches the live site from its domains."
+  description = "Attach the production custom domains to the Worker. False detaches the live site; see README."
   type        = bool
   default     = true
 }
