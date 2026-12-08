@@ -1,11 +1,8 @@
 # Production custom domains for burbn.de.
 #
-# NOT attached yet: `attach_custom_domains` defaults to false, so a plan run
-# today is empty. burbn.de currently serves from the Hetzner deployment; R11
-# flips this flag with the operator's go-ahead and `tofu apply` moves the
-# domain to this Worker, replacing the Hetzner A records. Declaring the
-# resources before the cutover is the point -- the switch should be a plan
-# somebody can read, not a dashboard click nobody can reproduce.
+# Attached since the R11 cutover (Infrastructure #944): burbn.de and
+# www.burbn.de serve from this Worker. `attach_custom_domains` defaults to
+# true; setting it to false detaches the live site from its domains.
 #
 # zone_id is deliberately omitted (optional + computed): the provider resolves
 # it from the hostname. burbn.de's zone already lives in the `dns` repo's

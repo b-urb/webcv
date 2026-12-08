@@ -10,7 +10,7 @@ variable "worker_name" {
 }
 
 variable "attach_custom_domains" {
-  description = "Whether to attach the production custom domains to the Worker. Stays false until R11 does the DNS cutover: the resources are declared ahead of time so the switch is a reviewable `tofu plan` rather than dashboard clicks, and R11 flips this flag with the operator's go-ahead per domain."
+  description = "Whether to attach the production custom domains to the Worker. True since the R11 cutover (Infrastructure #944), and the state holds both domains: setting it to false detaches the live site from its domains."
   type        = bool
-  default     = false
+  default     = true
 }

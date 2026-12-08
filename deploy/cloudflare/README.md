@@ -39,11 +39,11 @@ tofu plan
 ```
 
 The S3 backend uses the same bucket as the `dns` repo's `dns/` root, so it needs
-valid AWS credentials (`aws login`) as well as the Cloudflare token.
+valid AWS credentials (`AWS_PROFILE=platform`) as well as the Cloudflare token.
 
-## Custom domains are declared but switched off
+## Custom domains
 
-`attach_custom_domains` defaults to `false`, so a plan today proposes nothing.
-burbn.de still serves from the Hetzner deployment. Backlog task R11 owns the
-cutover: it flips this flag with the operator's go-ahead and applies, which
-moves the domain to this Worker and replaces the Hetzner A records.
+`burbn.de` and `www.burbn.de` are attached to the Worker and serve from
+Cloudflare since the R11 cutover (Infrastructure #944). `attach_custom_domains`
+defaults to `true` and the state holds both domains, so a plan is empty;
+setting it to `false` would detach the live site.
