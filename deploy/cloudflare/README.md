@@ -13,9 +13,8 @@ a rebuild, which a Directus Flow triggers. The equivalent root in
 ## Why this sits inside `deploy/`
 
 `deploy/` is this repo's one deployment folder. It used to also hold the
-infrastructure-as-code project that deployed the site to Kubernetes; the site serves from Cloudflare
-now, so that path was removed (Infrastructure task #3006) and `deploy/` holds
-only this root.
+Kubernetes deploy project; the site serves from Cloudflare now, so that path
+was removed (Infrastructure task #3006) and `deploy/` holds only this root.
 
 ## What lives where
 
