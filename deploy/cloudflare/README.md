@@ -12,17 +12,9 @@ a rebuild, which a Directus Flow triggers. The equivalent root in
 
 ## Why this sits inside `deploy/`
 
-`deploy/` is this repo's one deployment folder, and this root is a subfolder of
-it rather than a second top-level IaC directory. The folder's root is a Pulumi
-TypeScript project that deploys the site to the Hetzner Kubernetes cluster
-(Namespace, Deployment, Ingress, Secret) — that is what serves `burbn.de`
-today, and CI runs it from here (`working-directory: deploy` in
-`release-prod.yml` and `push.yml`), which is why the Pulumi files stay put.
-
-The two do not overlap: Pulumi owns Hetzner Kubernetes objects, OpenTofu owns
-Cloudflare resources. Both exist because the site is mid-migration from one to
-the other. When R9 destroys the Hetzner cluster, the Pulumi project and its
-workflow steps go with it and `deploy/` is left holding only `cloudflare/`.
+`deploy/` is this repo's one deployment folder. It used to also hold the
+Kubernetes deploy project; the site serves from Cloudflare now, so that path
+was removed (Infrastructure task #3006) and `deploy/` holds only this root.
 
 ## What lives where
 
