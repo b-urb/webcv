@@ -36,7 +36,6 @@ jobs:
         run: npm run build
         env:
           CI_DIRECTUS_TOKEN: ${{ secrets.CI_DIRECTUS_TOKEN }}
-          CI_ISR_TOKEN: ${{ secrets.CI_ISR_TOKEN }}
 
       - name: Install Playwright
         run: npx playwright install --with-deps
